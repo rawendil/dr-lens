@@ -78,8 +78,8 @@ Source code: https://github.com/rawendil/dr-lens
   or the local browser”) nie są transmisją danych.
 - Kod nie jest minifikowany ani budowany – źródła nie trzeba wysyłać osobno.
 - Polityka prywatności: wkleić treść z PRIVACY.md albo link.
-- Notatka dla recenzenta (Firefox i Chrome) – **załóż osobne darmowe konto Ahrefs tylko dla recenzentów**, wklej jego
-  klucz w notatce i unieważnij go po akceptacji (nie podawaj swojego głównego klucza):
+- Notatka dla recenzenta (Firefox i Chrome) – **wygeneruj na swoim koncie Ahrefs osobny klucz tylko dla recenzentów**,
+  wklej go w notatce i unieważnij po akceptacji (nie podawaj swojego głównego klucza):
   „To test: open the extension options (toolbar icon), paste this free Ahrefs API key: <KLUCZ>, click
   'Zapisz i sprawdź' (Save & test). Then open https://www.aftermarket.pl/gielda/ (no login needed) – a 'DR 3/4' column
   with values appears in the listing table. Source: https://github.com/rawendil/dr-lens (no build step, no minification).”
