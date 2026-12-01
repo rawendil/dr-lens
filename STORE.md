@@ -77,6 +77,9 @@ Source code: https://github.com/rawendil/dr-lens
   z tabeli ofert. Statystyki i dziennik błędów zostają lokalnie, więc wg definicji Mozilli („handled outside the add-on
   or the local browser”) nie są transmisją danych.
 - Kod nie jest minifikowany ani budowany – źródła nie trzeba wysyłać osobno.
+- Strona wsparcia (pole „Support site”; umowa dystrybucyjna 5(b) wymaga kontaktu do wsparcia):
+  https://github.com/rawendil/dr-lens/issues
+- Okna prywatne: rozszerzenie w nich nic nie zapisuje (polityka 6.3) – można to wspomnieć w notatce dla recenzenta.
 - Polityka prywatności: wkleić treść z PRIVACY.md albo link.
 - Notatka dla recenzenta (Firefox i Chrome) – **wygeneruj na swoim koncie Ahrefs osobny klucz tylko dla recenzentów**,
   wklej go w notatce i unieważnij po akceptacji (nie podawaj swojego głównego klucza):

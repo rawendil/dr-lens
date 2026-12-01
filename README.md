@@ -43,11 +43,11 @@ przechodzi lint bez ostrzeżeń. Teksty do sklepów, uzasadnienia uprawnień i o
 
 - DR z darmowego endpointu `GET https://api.ahrefs.com/v3/public/domain-rating-free`, w wersjach `dr3` i `dr4`
   (2 zapytania na domenę). Klucz użytkownika w nagłówku `Authorization: Bearer`.
-- Cache w `storage.local`, 7 dni (klucze `drs:<domena>`).
+- Cache w `storage.local`, 7 dni (klucze `drs:<domena>`). W oknach prywatnych nic nie jest zapisywane (ani cache, ani statystyki) – polityka Mozilli 6.3.
 - Tempo: limit zapytań na minutę w ustawieniach (domyślnie 0 = bez limitu). Starty zapytań rozłożone równo co
   60000/limit ms, maks. 4 domeny naraz, wycofanie przy HTTP 429 (z `Retry-After`, jeśli jest).
 - Statystyki w `storage.local` (tło MV3 bywa usypiane): okna minuty/godziny/24 h, dni, dziennik odpowiedzi ≠ 200
-  z nagłówkami i tempem w chwili błędu. Zapytania widać też w konsoli tła (`[AMDR] …`).
+  z nagłówkami i tempem w chwili błędu. Zapytania widać też w konsoli tła (`[DR Lens] …`).
 - Wiersz z kilkoma domenami (np. `ceglowka.pl, cegłówka.pl`) – DR pierwszej; IDN zamieniane na punycode.
 - aftermarket.pl ustawia szerokości kolumn regułami `table.t<hash> col/td/th:nth-child(N)`; po wstawieniu kolumny
   rozszerzenie przenumerowuje te reguły. Jeśli serwis zmieni układ tabeli, to pierwsze miejsce do sprawdzenia.

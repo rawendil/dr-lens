@@ -18,6 +18,7 @@ w serwisie aftermarket.pl. Nie ma własnego serwera, nie używa analityki ani re
 
 - Rozszerzenie działa wyłącznie na stronach `aftermarket.pl`. Nie czyta historii przeglądania ani innych stron.
 - Wszystkie dane lokalne są w `storage.local` przeglądarki, na Twoim urządzeniu; nie są synchronizowane.
+- W oknach prywatnych rozszerzenie niczego nie zapisuje (ani wyników, ani statystyk) – korzysta tylko z wyników zapisanych wcześniej w zwykłych oknach.
 - Połączenia z Ahrefs idą wyłącznie przez HTTPS. Zapytania są wykonywane na Twoim koncie Ahrefs (Twoim kluczem),
   więc Ahrefs przetwarza je jak każde Twoje użycie API – zgodnie z [regulaminem](https://ahrefs.com/legal/terms)
   i [polityką prywatności Ahrefs](https://ahrefs.com/legal/privacy-policy) (regulamin dopuszcza m.in. wykorzystanie
@@ -47,6 +48,7 @@ It has no server of its own, uses no analytics or ads, and does not sell any dat
 
 - The extension runs only on `aftermarket.pl` pages. It does not read your browsing history or other sites.
 - All local data is kept in the browser's `storage.local` on your device and is not synced.
+- In private browsing windows the extension stores nothing (no results, no statistics); it only reads results saved earlier in normal windows.
 - Requests to Ahrefs use HTTPS only. They are made on your Ahrefs account (with your key), so Ahrefs handles them like
   any other API use of yours, under the [Ahrefs terms](https://ahrefs.com/legal/terms) and
   [Ahrefs privacy policy](https://ahrefs.com/legal/privacy-policy) (the terms allow, among other things, using user

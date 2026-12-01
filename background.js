@@ -106,7 +106,7 @@ async function recordRequest({ domain, version, status, ms, headers, body }) {
   s.peakPerMin = Math.max(s.peakPerMin, w.lastMin);
   s.lastAt = now;
 
-  const tag = `[AMDR] ${status} ${version} ${domain} ${ms}ms | ostatnia min: ${w.lastMin}, godz.: ${w.lastHour}, 24h: ${w.last24h}, dziś: ${s.byDay[day]}, razem: ${s.total}`;
+  const tag = `[DR Lens] ${status} ${version} ${domain} ${ms}ms | ostatnia min: ${w.lastMin}, godz.: ${w.lastHour}, 24h: ${w.last24h}, dziś: ${s.byDay[day]}, razem: ${s.total}`;
   if (status === 200) {
     console.debug(tag);
   } else {
@@ -147,7 +147,8 @@ function extractDr(json) {
   throw new Error("Nieoczekiwana odpowiedź API");
 }
 
-async function fetchDr(domain, apiKey, version = "dr3") {
+async function fetchDr(domain, apiKey, version = "dr3", { persist = true } = {}) {
+  const record = (entry) => (persist ? recordRequest(entry) : Promise.resolve());
   for (let attempt = 0; ; attempt++) {
     // Rezerwujemy slot czasowy zanim zaczniemy czekać, żeby równoległe workery się nie nakładały.
     const slot = Math.max(Date.now(), nextSlotAt);
@@ -162,17 +163,17 @@ async function fetchDr(domain, apiKey, version = "dr3") {
         headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
       });
     } catch (e) {
-      await recordRequest({ domain, version, status: "network", ms: Date.now() - started, headers: {}, body: String(e) });
+      await record({ domain, version, status: "network", ms: Date.now() - started, headers: {}, body: String(e) });
       throw e;
     }
 
     if (res.ok) {
-      await recordRequest({ domain, version, status: 200, ms: Date.now() - started });
+      await record({ domain, version, status: 200, ms: Date.now() - started });
       return extractDr(await res.json());
     }
 
     const body = (await res.text().catch(() => "")).slice(0, 300);
-    await recordRequest({
+    await record({
       domain, version, status: res.status, ms: Date.now() - started,
       headers: Object.fromEntries([...res.headers.entries()].filter(([k]) => k !== "set-cookie")), body,
     });
@@ -212,9 +213,10 @@ async function worker() {
         err.code = "nokey";
         throw err;
       }
-      const [dr3, dr4] = await Promise.all(VERSIONS.map((v) => fetchDr(job.domain, apiKey, v)));
+      const persist = !job.private;
+      const [dr3, dr4] = await Promise.all(VERSIONS.map((v) => fetchDr(job.domain, apiKey, v, { persist })));
       const value = { dr3, dr4 };
-      await writeCache(job.domain, value);
+      if (persist) await writeCache(job.domain, value);
       job.resolve({ ok: true, ...value });
     } catch (e) {
       job.resolve({ ok: false, code: e.code || "error", message: e.message });
@@ -226,17 +228,20 @@ async function worker() {
   }
 }
 
-async function getDr(domain, { force = false } = {}) {
+// Okna prywatne: cache wolno czytać, ale niczego nie zapisujemy – ani wyników, ani statystyk
+// (Mozilla Add-on Policies 6.3: „Data from private browsing sessions must not be stored”).
+async function getDr(domain, { force = false, isPrivate = false } = {}) {
   if (!force) {
     const cached = await readCache(domain);
     if (cached !== null) return { ok: true, ...cached, cached: true };
   }
-  if (inFlight.has(domain)) return inFlight.get(domain);
+  const key = (isPrivate ? "p:" : "") + domain; // zwykłe i prywatne zapytania nie dzielą się wynikiem
+  if (inFlight.has(key)) return inFlight.get(key);
   const p = new Promise((resolve) => {
-    queue.push({ domain, resolve });
+    queue.push({ domain, resolve, private: isPrivate });
     pump();
-  }).finally(() => inFlight.delete(domain));
-  inFlight.set(domain, p);
+  }).finally(() => inFlight.delete(key));
+  inFlight.set(key, p);
   return p;
 }
 
@@ -247,10 +252,10 @@ async function clearCache() {
   return keys.length;
 }
 
-function handleMessage(msg) {
+function handleMessage(msg, sender) {
   switch (msg?.type) {
     case "getDr":
-      return getDr(msg.domain, { force: !!msg.force });
+      return getDr(msg.domain, { force: !!msg.force, isPrivate: !!sender?.tab?.incognito });
     case "openOptions":
       return browser.runtime.openOptionsPage().then(() => ({ ok: true }));
     case "getStats":
@@ -276,7 +281,7 @@ function handleMessage(msg) {
 // sendResponse + `return true` działa i w Chrome, i w Firefoksie (Chrome nie zawsze
 // przyjmuje Promise zwrócony z listenera).
 browser.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-  const result = handleMessage(msg);
+  const result = handleMessage(msg, _sender);
   if (!result) return false;
   result.then(sendResponse, (e) => sendResponse({ ok: false, code: "error", message: String(e?.message || e) }));
   return true;
