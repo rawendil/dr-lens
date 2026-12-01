@@ -1,0 +1,46 @@
+.amdr-th {
+  line-height: 1.1;
+  vertical-align: middle;
+}
+.amdr-th-title {
+  font-weight: inherit;
+}
+.amdr-attr {
+  font-size: 9.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  opacity: 0.85;
+  margin-top: 1px;
+}
+.amdr-attr a {
+  color: inherit;
+  text-decoration: underline;
+}
+.amdr-cell {
+  white-space: nowrap;
+}
+.amdr-cell {
+  color: #888;
+}
+.amdr-badge {
+  display: inline-block;
+  min-width: 26px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none !important;
+  line-height: 1.5;
+}
+.amdr-zero { background: #eceff1; color: #78909c !important; }
+.amdr-low  { background: #fff3e0; color: #e65100 !important; }
+.amdr-mid  { background: #fff8c4; color: #8d6e00 !important; }
+.amdr-good { background: #dcedc8; color: #33691e !important; }
+.amdr-high { background: #2e7d32; color: #fff !important; }
+.amdr-error { color: #c62828 !important; cursor: pointer; }
+td.amdr-drop {
+  box-shadow: inset 0 0 0 2px #e53935;
+}
+td.amdr-drop .amdr-badge[data-v="dr4"]::after {
+  content: " ⚠";
+}

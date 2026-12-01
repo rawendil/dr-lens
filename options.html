@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DR Lens – ustawienia</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <img src="icons/icon-96.png" alt="" width="40" height="40">
+      <div>
+        <h1>DR Lens</h1>
+        <p>Ustawienia i statystyki zapytań do Ahrefs</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid-2 grid-settings">
+      <section class="card">
+        <div class="card-head">
+          <h2>Klucz API</h2>
+          <span id="status" class="pill" hidden></span>
+        </div>
+        <label for="apiKey">Klucz API Ahrefs</label>
+        <div class="key-row">
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="wklej klucz">
+          <button id="toggleKey" class="btn btn-ghost" type="button" title="Pokaż / ukryj">Pokaż</button>
+        </div>
+        <p class="hint">Ahrefs → Account settings → API keys. Wystarczy darmowe konto; zapytania o DR nie zużywają jednostek.</p>
+        <div class="actions">
+          <button id="test" class="btn btn-primary">Zapisz i sprawdź</button>
+          <button id="save" class="btn">Zapisz</button>
+          <span class="spacer"></span>
+          <button id="clear" class="btn btn-ghost">Wyczyść cache DR</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Tempo zapytań</h2>
+          <span id="rateStatus" class="pill" hidden></span>
+        </div>
+        <label for="rateLimit">Limit zapytań na minutę</label>
+        <div class="key-row narrow">
+          <input id="rateLimit" type="number" min="0" max="6000" step="10" inputmode="numeric">
+          <button id="saveRate" class="btn btn-primary" type="button">Zapisz</button>
+        </div>
+        <p class="hint" id="rateInfo"></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Zapytania do Ahrefs</h2>
+        <span class="live"><i></i>na żywo</span>
+      </div>
+      <p class="hint">Każda domena to 2 zapytania (DR3 i DR4). Wyniki z cache się nie liczą.</p>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="chart-head">
+        <h3>Ostatnie 60 minut</h3>
+        <span class="hint" id="chartMax"></span>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div class="chart-axis"><span>−60 min</span><span>−30 min</span><span>teraz</span></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Dni</h2>
+        <div id="days"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Blokady i błędy</h2>
+          <button id="resetStats" class="btn btn-ghost btn-sm">Wyzeruj statystyki</button>
+        </div>
+        <div id="events"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Domain Rating by <a href="https://ahrefs.com/" target="_blank" rel="noopener">Ahrefs</a>.
+      DR Lens jest niezależnym projektem i nie jest powiązany z Ahrefs ani z aftermarket.pl.</p>
+    <p>Klucz API i wyniki są przechowywane tylko w tej przeglądarce. Do Ahrefs trafiają wyłącznie nazwy domen z listy i Twój klucz.
+      <a href="https://github.com/rawendil/dr-lens/blob/main/PRIVACY.md" target="_blank" rel="noopener">Polityka prywatności</a> ·
+      <a href="https://github.com/rawendil/dr-lens" target="_blank" rel="noopener">Kod źródłowy</a></p>
+  </footer>
+
+  <script src="options.js"></script>
+</body>
+</html>

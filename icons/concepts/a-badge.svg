@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#2e7d32"/>
+  <text x="58" y="96" text-anchor="middle" font-family="DejaVu Sans, Verdana, sans-serif" font-weight="700" font-size="54" fill="#fff" letter-spacing="-2">DR</text>
+  <path d="M92 20 l14 0 l0 14 M105 21 l-15 15" fill="none" stroke="#c5e1a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
