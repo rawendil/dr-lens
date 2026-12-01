@@ -13,7 +13,9 @@ w serwisie aftermarket.pl – przydatne przy szukaniu domen np. pod zaplecze SEO
 - Cache wyników na 7 dni.
 - Ustawienia: limit zapytań na minutę, statystyki zapytań, wykres ostatnich 60 minut, dziennik blokad i błędów.
 
-Wymaga darmowego konta Ahrefs i klucza API (Account settings → API keys). Zapytania o DR nie zużywają jednostek API.
+Wymaga darmowego konta Ahrefs i klucza API (Account settings → API keys). Zapytania o DR nie zużywają jednostek API,
+ale idą na Twoje konto Ahrefs – obowiązuje Cię [regulamin Ahrefs](https://ahrefs.com/legal/terms) (m.in. zakaz
+„nieproporcjonalnie dużego obciążenia”), więc przy masowym przeglądaniu warto ustawić limit zapytań na minutę.
 
 ## Instalacja z kodu
 

@@ -18,8 +18,10 @@ w serwisie aftermarket.pl. Nie ma własnego serwera, nie używa analityki ani re
 
 - Rozszerzenie działa wyłącznie na stronach `aftermarket.pl`. Nie czyta historii przeglądania ani innych stron.
 - Wszystkie dane lokalne są w `storage.local` przeglądarki, na Twoim urządzeniu; nie są synchronizowane.
-- Połączenia z Ahrefs idą wyłącznie przez HTTPS. Przetwarzanie danych po stronie Ahrefs opisuje
-  [polityka prywatności Ahrefs](https://ahrefs.com/legal/privacy-policy).
+- Połączenia z Ahrefs idą wyłącznie przez HTTPS. Zapytania są wykonywane na Twoim koncie Ahrefs (Twoim kluczem),
+  więc Ahrefs przetwarza je jak każde Twoje użycie API – zgodnie z [regulaminem](https://ahrefs.com/legal/terms)
+  i [polityką prywatności Ahrefs](https://ahrefs.com/legal/privacy-policy) (regulamin dopuszcza m.in. wykorzystanie
+  treści użytkownika do ulepszania usług).
 - Autor rozszerzenia nie otrzymuje żadnych danych.
 
 **Usunięcie danych:** „Wyczyść cache DR” i „Wyzeruj statystyki” w ustawieniach; odinstalowanie rozszerzenia usuwa wszystko,
@@ -45,8 +47,10 @@ It has no server of its own, uses no analytics or ads, and does not sell any dat
 
 - The extension runs only on `aftermarket.pl` pages. It does not read your browsing history or other sites.
 - All local data is kept in the browser's `storage.local` on your device and is not synced.
-- Requests to Ahrefs use HTTPS only. Ahrefs' handling of data is described in the
-  [Ahrefs privacy policy](https://ahrefs.com/legal/privacy-policy).
+- Requests to Ahrefs use HTTPS only. They are made on your Ahrefs account (with your key), so Ahrefs handles them like
+  any other API use of yours, under the [Ahrefs terms](https://ahrefs.com/legal/terms) and
+  [Ahrefs privacy policy](https://ahrefs.com/legal/privacy-policy) (the terms allow, among other things, using user
+  content to improve their services).
 - The extension author receives no data.
 
 **Deleting data:** use "Wyczyść cache DR" (clear DR cache) and "Wyzeruj statystyki" (reset statistics) in the options page;
