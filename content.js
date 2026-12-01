@@ -1,4 +1,5 @@
-// DR Lens: dokłada kolumnę DR do tabel z domenami na aftermarket.pl.
+// DR Lens: dokłada kolumnę DR do tabel z domenami na aftermarket.pl
+// i blok DR pod nazwą domeny na stronie oferty (/domena/<nazwa>/).
 (() => {
   globalThis.browser ??= chrome; // Chrome nie ma przestrzeni `browser`
   const ATTR = "data-drlens";
@@ -147,7 +148,7 @@
     return el;
   }
 
-  function render(cell, domain, res) {
+  function render(cell, domain, res, { labels = false } = {}) {
     cell.textContent = "";
     cell.classList.remove("drlens-drop");
 
@@ -158,7 +159,10 @@
         (drop >= DROP_ALERT ? `\n⚠ DR4 niższy o ${Math.round(drop)} pkt – sprawdź profil linków` : "") +
         (res.cached ? "\n(z cache)" : "") +
         "\nKliknij, aby otworzyć w Ahrefs";
-      cell.append(badge(res.dr3, "dr3", domain, title), " ", badge(res.dr4, "dr4", domain, title));
+      const b3 = badge(res.dr3, "dr3", domain, title);
+      const b4 = badge(res.dr4, "dr4", domain, title);
+      if (labels) cell.append("DR3 ", b3, "   DR4 ", b4);
+      else cell.append(b3, " ", b4);
       if (drop >= DROP_ALERT) cell.classList.add("drlens-drop");
       return;
     }
@@ -180,13 +184,13 @@
       el.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        load(cell, domain, true);
+        load(cell, domain, true, { labels });
       });
     }
     cell.appendChild(el);
   }
 
-  async function load(cell, domain, force = false) {
+  async function load(cell, domain, force = false, opts = {}) {
     cell.textContent = "…";
     cell.title = "Pobieram DR…";
     let res;
@@ -196,10 +200,35 @@
       res = { ok: false, code: "error", message: String(e?.message || e) };
     }
     cell.title = "";
-    render(cell, domain, res || { ok: false, code: "error", message: "Brak odpowiedzi" });
+    render(cell, domain, res || { ok: false, code: "error", message: "Brak odpowiedzi" }, opts);
+  }
+
+  // Strona oferty: domena w nagłówku `#part-header h1 .domain` – blok DR wstawiamy tuż pod tytułem.
+  function scanOffer() {
+    const h1 = document.querySelector("#part-header h1");
+    const name = h1?.querySelector(".domain");
+    if (!name || h1.parentElement.querySelector(".drlens-offer")) return;
+
+    const box = document.createElement("div");
+    box.className = "drlens-offer";
+    const values = document.createElement("span");
+    values.className = "drlens-offer-values";
+    const attr = document.createElement("span");
+    attr.className = "drlens-attr";
+    const a = document.createElement("a");
+    a.href = "https://ahrefs.com/";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Ahrefs";
+    attr.append("Domain Rating by ", a);
+    box.append(values, attr);
+    h1.after(box);
+
+    load(values, normalizeDomain(name.textContent), false, { labels: true });
   }
 
   function scan() {
+    scanOffer();
     document.querySelectorAll("table").forEach((table) => {
       const idx = prepareTable(table);
       if (idx < 0) return;

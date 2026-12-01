@@ -38,9 +38,36 @@
 .drlens-good { background: #dcedc8; color: #33691e !important; }
 .drlens-high { background: #2e7d32; color: #fff !important; }
 .drlens-error { color: #c62828 !important; cursor: pointer; }
-td.drlens-drop {
+td.drlens-drop,
+.drlens-offer-values.drlens-drop {
   box-shadow: inset 0 0 0 2px #e53935;
 }
-td.drlens-drop .drlens-badge[data-v="dr4"]::after {
+.drlens-drop .drlens-badge[data-v="dr4"]::after {
   content: " ⚠";
+}
+
+/* Strona oferty: blok DR pod nazwą domeny */
+.drlens-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  clear: both; /* na wąskich ekranach h1 ma float: left */
+  margin: 4px auto 10px;
+  font-size: 15px;
+  color: #444;
+}
+.drlens-offer-values {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  white-space: pre;
+}
+.drlens-offer .drlens-badge {
+  font-size: 16px;
+  min-width: 34px;
+}
+.drlens-offer .drlens-attr {
+  font-size: 11px;
 }

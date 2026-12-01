@@ -7,6 +7,7 @@ w serwisie aftermarket.pl – przydatne przy szukaniu domen np. pod zaplecze SEO
 
 *Prawdziwe wartości z Ahrefs, ceny rozmyte. Czerwona ramka = DR4 niższy od DR3 o ≥15 pkt.*
 
+- Na stronie oferty domeny (`/domena/<nazwa>/`) – DR3 i DR4 pod nazwą domeny, z tym samym kolorowaniem i ostrzeżeniem.
 - Kolumna „DR 3/4” przy każdej domenie, kolorowana według wartości (0 szary, <10 pomarańczowy, 10–29 żółty, 30–49 jasnozielony, 50+ zielony).
 - Ostrzeżenie (czerwona ramka i ⚠), gdy DR4 jest dużo niższy od DR3 – warto wtedy ręcznie sprawdzić profil linków.
 - Kliknięcie w wartość otwiera domenę w Ahrefs Site Explorer.
