@@ -1,19 +1,27 @@
-// DR Lens: dokłada kolumnę DR do tabel z domenami na aftermarket.pl
+// DR Lens: dokłada kolumnę DR do tabel z domenami na aftermarket.pl (listy giełdy, lista zdarzeń)
 // i blok DR pod nazwą domeny na stronie oferty (/domena/<nazwa>/).
 (() => {
   globalThis.browser ??= chrome; // Chrome nie ma przestrzeni `browser`
   const ATTR = "data-drlens";
   const BEFORE_HEADER = "Cena"; // kolumna DR ląduje tuż przed „Ceną”
+  // Nagłówek kolumny z domeną: „Nazwa” na listach giełdy, „Domena” np. w liście zdarzeń (/Market/Events/List/).
+  const NAME_HEADERS = ["Nazwa", "Domena"];
 
   const headerTexts = (row) => [...row.cells].map((c) => c.textContent.trim());
 
-  function insertIndexFor(table) {
+  // Zwraca { idx, nameIdx } – gdzie wstawić kolumnę DR i w której kolumnie jest domena – albo null.
+  function columnsFor(table) {
     const header = table.querySelector("tr.header");
-    if (!header) return -1;
+    if (!header) return null;
     const texts = headerTexts(header).filter((_, i) => !header.cells[i].classList.contains("drlens-th"));
-    if (!texts.includes("Nazwa")) return -1;
-    const i = texts.indexOf(BEFORE_HEADER);
-    return i >= 0 ? i : texts.length - 1;
+    const nameIdx = texts.findIndex((t) => NAME_HEADERS.includes(t));
+    if (nameIdx < 0) return null;
+    const priceIdx = texts.indexOf(BEFORE_HEADER);
+    let idx;
+    if (priceIdx >= 0) idx = priceIdx;
+    else if (texts[nameIdx] === "Domena") idx = nameIdx + 1; // bez ceny – zaraz za domeną
+    else idx = texts.length - 1;
+    return { idx, nameIdx };
   }
 
   function normalizeDomain(raw) {
@@ -96,9 +104,13 @@
   const tableClass = (table) => [...table.classList].find((c) => /^t[0-9a-f]{16,}$/.test(c));
 
   function prepareTable(table) {
-    if (table.hasAttribute(ATTR)) return Number(table.getAttribute(ATTR));
-    const idx = insertIndexFor(table);
-    if (idx < 0) return -1;
+    if (table.hasAttribute(ATTR)) {
+      const [idx, nameIdx] = table.getAttribute(ATTR).split(",").map(Number);
+      return { idx, nameIdx };
+    }
+    const cols = columnsFor(table);
+    if (!cols) return null;
+    const { idx } = cols;
 
     const cls = tableClass(table);
     if (cls) shiftWidthRules(cls, idx);
@@ -118,8 +130,8 @@
       td.colSpan = td.colSpan + 1;
     });
 
-    table.setAttribute(ATTR, String(idx));
-    return idx;
+    table.setAttribute(ATTR, `${idx},${cols.nameIdx}`);
+    return cols;
   }
 
   function badgeClass(dr) {
@@ -230,11 +242,12 @@
   function scan() {
     scanOffer();
     document.querySelectorAll("table").forEach((table) => {
-      const idx = prepareTable(table);
-      if (idx < 0) return;
+      const cols = prepareTable(table);
+      if (!cols) return;
+      const { idx, nameIdx } = cols;
       table.querySelectorAll("tr.data").forEach((row) => {
         if (row.querySelector(".drlens-cell")) return;
-        const span = row.cells[0]?.querySelector(".domain");
+        const span = row.cells[nameIdx]?.querySelector(".domain"); // przed wstawieniem komórki DR
         const td = document.createElement("td");
         td.className = "cell align-right drlens-cell";
         row.insertBefore(td, row.cells[idx] || null);
